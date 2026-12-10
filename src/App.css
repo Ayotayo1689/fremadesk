@@ -58,3 +58,33 @@ button:disabled { cursor: not-allowed; }
 .create-dialog > [data-slot="dialog-title"] { margin-bottom: 4px; color: #292b25; font-family: Georgia, "Times New Roman", serif; font-size: 24px; font-weight: 500; }
 .create-dialog [data-radix-select-trigger] { min-height: 42px; border-color: #deddd4; background: white; }
 .create-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+@media (max-width: 620px) {
+  .profile-row { display: none !important; }
+  .sidebar {
+    box-sizing: border-box;
+    height: calc(64px + env(safe-area-inset-bottom));
+    align-items: stretch;
+    justify-content: center;
+    padding: 5px 12px calc(5px + env(safe-area-inset-bottom));
+  }
+  .main-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    width: 100%;
+    gap: 0;
+  }
+  .nav-link,
+  .nav-link:not(.active),
+  .nav-link.active {
+    width: 48px;
+    height: 48px;
+    min-height: 48px;
+    justify-content: center;
+    padding: 0;
+    border-radius: 6px;
+  }
+  .main-content { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+}

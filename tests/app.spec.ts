@@ -73,6 +73,24 @@ test("placeholder inputs guide users to create searchable content", async ({
   ).toBeDisabled();
 });
 
+test("keeps the mobile bottom navigation evenly aligned and reachable", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const navigation = page.getByRole("navigation", { name: "Main navigation" });
+  const tabs = navigation.getByRole("link");
+  await expect(tabs).toHaveCount(4);
+  for (const tab of await tabs.all()) await expect(tab).toBeVisible();
+  await expect(page.locator(".profile-row")).toBeHidden();
+  await expect(page.locator(".top-avatar")).toBeVisible();
+  const sidebar = await page.locator(".sidebar").boundingBox();
+  const tabCenters = await tabs.evaluateAll((links) => links.map((link) => {
+    const bounds = link.getBoundingClientRect();
+    return bounds.x + bounds.width / 2;
+  }));
+  expect(sidebar?.y + sidebar?.height).toBe(844);
+  expect(tabCenters[1] - tabCenters[0]).toBeCloseTo(tabCenters[2] - tabCenters[1], 0);
+  expect(tabCenters[2] - tabCenters[1]).toBeCloseTo(tabCenters[3] - tabCenters[2], 0);
+});
+
 test("surfaces a GraphQL authorization error from a publish mutation", async ({
   page,
 }) => {
