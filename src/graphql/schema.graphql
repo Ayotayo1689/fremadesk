@@ -1,0 +1,16 @@
+type Workspace { id: ID!, name: String!, initials: String!, color: String!, itemCount: Int! }
+type Permissions { view: Boolean!, edit: Boolean!, publish: Boolean!, unpublish: Boolean! }
+type ContentItem { id: ID!, workspaceId: ID!, title: String!, type: String!, status: String!, visibility: String!, updatedAt: String!, processing: String!, thumbnail: String!, author: String!, summary: String! }
+type WorkspaceContent { workspaceId: ID!, items: [ContentItem!]! }
+type Query {
+  workspaces: [Workspace!]!
+  permissions(workspaceId: ID!, role: String!): Permissions!
+  workspaceContent(workspaceId: ID!): WorkspaceContent!
+  contentItem(workspaceId: ID!, contentId: ID!): ContentItem
+}
+type Mutation {
+  createContentDraft(workspaceId: ID!, title: String!, type: String!, role: String!): ContentItem!
+  updateContentMetadata(workspaceId: ID!, contentId: ID!, title: String!, visibility: String!, thumbnail: String!, role: String!): ContentItem!
+  publishContent(workspaceId: ID!, contentId: ID!, role: String!, timeoutAfterCommit: Boolean!): ContentItem!
+  unpublishContent(workspaceId: ID!, contentId: ID!, role: String!): ContentItem!
+}
